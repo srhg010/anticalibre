@@ -1,0 +1,73 @@
+[project]
+name = "anticalibre"
+version = "0.1.0"
+description = "EPUB conformance repair tool."
+readme = {file = "README.org", content-type = "text/org"}
+authors = [
+    { name = "zerserob", email = "zerserob@gmail.com" }
+]
+requires-python = ">=3.13"
+dependencies = [
+    "beautifulsoup4",
+    "lxml",
+    "nltk",
+    "Pillow",
+]
+
+[project.scripts]
+anticalibre = "anticalibre.__main__:main"
+
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
+
+[dependency-groups]
+dev = [
+    "ipython",
+    "ruff>=0.12.7",
+]
+
+[tool.ruff]
+src = ["src"]
+
+[tool.ruff.format]
+docstring-code-format = true
+skip-magic-trailing-comma = true
+
+[tool.ruff.lint]
+select = [
+  "A",     # flake8-builtins
+  "ANN",   # flake8-annotations
+  "B",     # flake8-bugbear
+  "BLE",   # flake8-blind-except
+  "C4",    # unnecessary comprehensions, map()
+  "C90",   # mccabe
+  "D",     # pydocstyle
+  "E",     # pycodestyle
+  "F",     # pyflakes
+  "I",     # isort
+  "N",     # pep8-naming
+  "PERF",  # perflint
+  "PIE",   # flake8-pie
+  "PLC",   # pylint conventions
+  "PLE",   # pylint errors
+  "PLR",   # pylint refactor
+  "PLW",   # pylint warnings
+  "PTH",   # flake8 use pathlib
+  "RET",   # flake8-return
+  "RUF",   # ruff rules
+  "SIM",   # flake8-simplify
+  "W",     # pycodestyle
+]
+
+[tool.ruff.lint.isort]
+split-on-trailing-comma = false
+combine-as-imports = true
+force-sort-within-sections = true
+lines-between-types = 1
+
+[tool.ruff.lint.mccabe]
+max-complexity = 10
+
+[tool.ruff.lint.pydocstyle]
+convention = "numpy"

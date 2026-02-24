@@ -1,0 +1,138 @@
+[metadata]
+attributes = None
+usage = "required"
+
+[metadata.element]
+dc:identifier = {
+    namespace = "http://purl.org/dc/elements/1.1/",
+    usage = "required",
+    attributes = { required = ["id"], optional = None },
+    content-model = "text",
+}
+dc:title = {
+    namespace = "http://purl.org/dc/elements/1.1/",
+    usage = "required",
+    attributes = { required = ["dir", "id", "xml:lang"], optional = None },
+    content-model = "text",
+}
+dc:language = {
+    namespace = "http://purl.org/dc/elements/1.1/",
+    usage = "required",
+    attributes = { required = None, optional = ["id"] },
+    content-model = "text",
+}
+dc:contributor = {
+    namespace = "http://purl.org/dc/elements/1.1/",
+    usage = "optional",
+    attributes = { required = None, optional = ["dir", "id", "xml:lang"]  },
+    content-model = "text",
+}
+dc:coverage = {
+    namespace = "http://purl.org/dc/elements/1.1/",
+    usage = "optional",
+    attributes = { required = None, optional = ["dir", "id", "xml:lang"]  },
+    content-model = "text",
+}
+dc:creator = {
+    namespace = "http://purl.org/dc/elements/1.1/",
+    usage = "optional",
+    attributes = { required = None, optional = ["dir", "id", "xml:lang"]  },
+    content-model = "text",
+}
+dc:description = {
+    namespace = "http://purl.org/dc/elements/1.1/",
+    usage = "optional",
+    attributes = { required = None, optional = ["dir", "id", "xml:lang"]  },
+    content-model = "text",
+}
+dc:format = {
+    namespace = "http://purl.org/dc/elements/1.1/",
+    usage = "optional",
+    attributes = { required = None, optional = ["dir", "id", "xml:lang"]  },
+    content-model = "text",
+}
+dc:publisher = {
+    namespace = "http://purl.org/dc/elements/1.1/",
+    usage = "optional",
+    attributes = { required = None, optional = ["dir", "id", "xml:lang"]  },
+    content-model = "text",
+}
+dc:relation = {
+    namespace = "http://purl.org/dc/elements/1.1/",
+    usage = "optional",
+    attributes = { required = None, optional = ["dir", "id", "xml:lang"]  },
+    content-model = "text",
+}
+dc:rights = {
+    namespace = "http://purl.org/dc/elements/1.1/",
+    usage = "optional",
+    attributes = { required = None, optional = ["dir", "id", "xml:lang"]  },
+    content-model = "text",
+}
+dc:source = {
+    namespace = "http://purl.org/dc/elements/1.1/",
+    usage = "optional",
+    attributes = { required = None, optional = ["dir", "id", "xml:lang"]  },
+    content-model = "text",
+}
+dc:subject = {
+    namespace = "http://purl.org/dc/elements/1.1/",
+    usage = "optional",
+    attributes = { required = None, optional = ["dir", "id", "xml:lang"]  },
+    content-model = "text",
+}
+dc:type = {
+    namespace = "http://purl.org/dc/elements/1.1/",
+    usage = "optional",
+    attributes = { required = None, optional = ["dir", "id", "xml:lang"]  },
+    content-model = "text",
+}
+meta = {
+    usage = "repeatable",
+    attributes { required = None, optional = ["dir", "id", "property", "refines", "scheme", "xml:lang"] },
+    properties.property = ["active-class", "duration", "narrator", "playback-active-class"]
+    content-model = "text",
+}
+link = {
+    usage = "repeatable",
+    attributes = { required = ["href", "media-type", "rel"], optional = ["hreflang", "id", "properties", "refines", "rel"] },
+    content-model = "text",
+}
+
+[manifest]
+usage = "required"
+attributes = { required = None, optional = ["id"] }
+content-model = "item"
+
+[manifest.element]
+item = {
+    usage = "repeatable",
+    attributes = { conditionally-required = ["fallback"], required = ["href", "id", "media-type"], optional = ["media-overlay", "properties"] },
+    properties.properties = ["cover-image", "mathml", "nav", "remote-resources", "scripted", "svg", "switch"]
+    content-model = "empty"
+}
+
+[spine]
+usage = "required"
+attributes = { required = None, optional = ["id", "page-progression-direction", "toc"] }
+content-model = "itemref"
+
+[spine.element]
+itemref = {
+    usage = "repeatable",
+    attributes = { required = ["idref"], optional = ["id", "linear", "properties"] },
+    properties.properties = ["page-spread-left", "page-spread-right"]
+    content-model = "empty2"
+}
+
+[collection]
+usage = "optional"
+attributes = { required = ["role"], optional = ["dir", "id", "xml:lang"] }
+content-model = ["metadata", "collection", "link"]
+
+[navigation.content-model]
+nav = ["h1", "h2", "h3", "h4", "h5", "h6", "ol"]
+ol = ["li"]
+li = ["span", "a", "ol"]
+span = "html-phrasing-content"
+a = "html-phrasing-content"

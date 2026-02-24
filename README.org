@@ -1,0 +1,33 @@
+#+title: README
+#+author: zerserob
+
+* How to run
+
+To test it just run
+
+#+begin_src bash
+uv run python -m anticalibre data/input/baudrillard_seduction.epub -o data/output/processed_baudrillard.epub
+#+end_src
+
+* Roadmap
+
+** Implemented
+- OCF container extraction and repackaging (ZIP handling with =mimetype= first, uncompressed)
+- OPF package document parsing with namespace-aware fallbacks
+- XHTML sanitization: redundant inline markup stripping, hyphenation rejoining, fused-token segmentation via dynamic programming
+- Cover image validation (minimum resolution thresholds)
+- End-to-end pipeline: decompress → parse → sanitize → recompress
+
+** Next
+- [ ] CLI with =argparse=: =anticalibre repair input.epub -o output.epub=
+- [ ] Batch processing: operate on a directory of EPUBs
+- [ ] EPUB 2 → EPUB 3 migration (NCX → Navigation Document, metadata vocabulary update)
+- [ ] Metadata normalization against the OPF content model encoded in =specifications.toml=
+- [ ] Advertising / analytics markup removal
+- [ ] Structured error reporting with domain-specific exceptions
+
+** Future
+- [ ] Property-based test suite (generate malformed EPUBs, verify conformance after repair)
+- [ ] =epubcheck= integration (run as subprocess, parse JSON report, feed violations into repair pipeline)
+- [ ] PyPI distribution: =pip install anticalibre=
+- [ ] Rust rewrite for performance and compile-time specification constraint encoding
